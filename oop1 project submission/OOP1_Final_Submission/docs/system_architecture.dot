@@ -1,0 +1,16 @@
+digraph ApplicationArchitecture {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.45, ranksep=0.55,
+         fontname="Arial", label="PYTHON / PYQT6 + POSTGRESQL APPLICATION ARCHITECTURE", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin="0.18,0.12", color="#19324d"];
+  edge [fontname="Arial", fontsize=9, color="#53657a", arrowsize=0.75];
+  ui [label="Presentation Layer\nPyQt6 Windows\nLogin • Dashboard • Student Portal • Academic Forms", fillcolor="#d8e9f7"];
+  service [label="Application / Service Layer\nAuthentication • Validation • Academic Rules\nRole Checks • Fee Payment • Grade Calculation", fillcolor="#dff1e5"];
+  repo [label="Repository / Data Access Layer\nPeopleRepository • StudentRepository\nAcademicRepository • SettingsRepository", fillcolor="#fff0d3"];
+  db [label="PostgreSQL Database\nTables • Keys • Constraints • Views • Indexes\nFunctions • Procedures • Triggers • Transactions", fillcolor="#f4dfdf"];
+  ui -> service [label="user actions"];
+  service -> repo [label="validated operations"];
+  repo -> db [label="parameterized SQL / psycopg2"];
+  db -> repo [label="rows / results"];
+  repo -> service [label="records"];
+  service -> ui [label="display-ready results"];
+}
